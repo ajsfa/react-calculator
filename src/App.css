@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+/* ============================================================
+   MR. FRONT END: DYNAMIC THEME SYSTEM (Calculator Edition)
+   ============================================================ */
+:root {
+  /* -- DEFAULT: SUNSET PASTEL (Warm/Light) -- */
+  --color-bg:         #F3F3F3; /* Frost */
+  --color-card:       #f7f7f7; /* Light Gray */
+  --color-text:       #EBB058; /* Gold */
+  --color-border:     #FA9090; /* Salmon */
+  --color-hover:      #FFCC9D; /* Peach */
+  --color-sky:        #89CFF0; /* Sky Blue (Focus) */
+  
+  --shadow-text:      1px 1px 0px rgba(0,0,0,0.1);
+  --shadow-card:      0 10px 20px rgba(0,0,0,0.1);
+  
+  --font-mono:        'Share Tech Mono', monospace;
+  --transition-speed: 0.3s;
+}
+
+/* -- OVERRIDE: DARK SLATE (Cool/Industrial) -- */
+[data-theme="dark"] {
+  --color-bg:         #465362; /* Deep Slate */
+  --color-card:       transparent; 
+  --color-text:       #F3F3F3; /* Frost White */
+  --color-border:     #F3F3F3; /* Frost Lines */
+  --color-hover:      #EBB058; /* Gold Hover */
+  --color-sky:        #EBB058; /* Gold Focus */
+  
+  --shadow-text:      none;
+  --shadow-card:      0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* ============================================================
+   GLOBAL RESET
+   ============================================================ */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg); 
+  color: var(--color-text);          
+  font-family: var(--font-mono);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  position: relative;
+}
+
+/* ============================================================
+   THEME TOGGLE BUTTON
+   ============================================================ */
+.theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 1rem;
+  padding: 8px 15px;
+  border: 2px solid var(--color-border);
+  color: var(--color-text);
+  border-radius: 20px;
+  background: var(--color-card);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.theme-toggle:hover {
+  background-color: var(--color-border);
+  color: white;
+}
+
+/* ============================================================
+   CALCULATOR SPECIFIC STYLES
+   ============================================================ */
+
+/* 1. The Main Box */
+.calculator {
+  background-color: var(--color-card);
+  width: 320px;
+  padding: 20px;
+  border: 5px solid var(--color-border);
+  border-radius: 40px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  transition: all var(--transition-speed);
+}
+
+/* 2. The Screen */
+.display-window {
+  background-color: var(--color-bg); /* Recessed look */
+  min-height: 80px;
+  color: var(--color-text);
+  text-align: right;
+  padding: 15px;
+  font-size: 2rem;
+  word-wrap: break-word;
+  border-radius: 10px;
+  border: 2px inset var(--color-border);
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.expression {
+  font-size: 1rem;
+  color: var(--color-text);
+  opacity: 0.7;
+  min-height: 20px;
+}
+
+.answer {
+  font-size: 2rem;
+  color: var(--color-text);
+  text-shadow: var(--shadow-text);
+}
+
+/* 3. The Grid */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+/* 4. The Buttons */
+.btn {
+  background: var(--color-card);
+  border: 2px solid var(--color-border);
+  color: var(--color-text);
+  font-size: 1.5rem;
+  padding: 20px 0;
+  cursor: pointer;
+  border-radius: 15px;
+  transition: all 0.2s;
+  text-shadow: var(--shadow-text);
+}
+
+.btn:hover {
+  background-color: var(--color-hover);
+  border-color: var(--color-hover);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--color-sky);
+}
+
+/* 5. Special Keys */
+.operator {
+  font-weight: bold;
+}
+
+.clear {
+  grid-column: span 2;
+  border-color: var(--color-border); /* Salmon */
+}
+
+.equal {
+  grid-row: span 2;
+  height: 100%;
+  background-color: var(--color-card);
+  border-color: var(--color-text); /* Gold Border for emphasis */
+}
+
+.equal:hover {
+  background-color: var(--color-text); /* Gold Fill on hover */
+}
+
+.zero {
+  grid-column: span 2;
+}
+
+.footer {
+  margin-top: 15px;
+  font-family: sans-serif;
+  font-size: 0.8rem;
+  color: var(--color-border);
+  text-align: center;
+  opacity: 0.7;
+}
